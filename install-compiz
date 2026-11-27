@@ -1,0 +1,2 @@
+sudo apt update
+sudo apt -y install compiz compiz-plugins compiz-plugins-extra compizconfig-settings-manager
