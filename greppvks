@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# pv -B 100M input.txt | ./greppvks | lowercase-pipe > output.txt
+grep -aoE "[0-9a-fA-F]{64}"
+>&2 printf '\a'
