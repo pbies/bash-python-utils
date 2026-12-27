@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
 f="./zeros.tmp"
+w=$(cygpath -wa .)
+d=${w:0:1}
+d="${d^^}:"
+dev=$(awk -v d="$d" '{for (i = 5; i <= NF; i++) if (toupper(substr($i, 1, 2)) == d && length($i) <= 3) {print "/dev/" $4; exit}}' /proc/partitions)
+show() {
+	echo "/cygdrive/$(echo "${d:0:1}" | tr 'A-Z' 'a-z') ($d) -> ${dev:-not found in /proc/partitions}"
+}
+show
 sync
 b=$(df -PB1 . | awk 'NR==2 {print $4}')
 df -HB MiB .
-cat /dev/zero | pv -B 100M -s $b >> "$f"
+cat /dev/zero | pv -B 100M -s "$b" >> "$f"
 sync
 cat /dev/zero | pv -B 512 >> "$f"
 sync
@@ -13,3 +21,4 @@ rm "$f"
 echo ok
 sync
 df -HB MiB .
+show

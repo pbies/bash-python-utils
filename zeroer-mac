@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+f="./zeros.tmp"
+sync
+b=$(( $(df -Pk . | awk 'NR==2 {print $4}') * 1024 ))
+df -m .
+cat /dev/zero | pv -B 100m -s "$b" >> "$f"
+sync
+cat /dev/zero | pv -B 512 >> "$f"
+sync
+df -k .
+echo -n cleaning...
+rm "$f"
+echo ok
+sync
+df -m .

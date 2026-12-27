@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Zlib-decompress a file to <name>.decoded.
 
 import sys
 import zlib
