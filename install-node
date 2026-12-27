@@ -1,14 +1,38 @@
-# Download and install nvm:
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
+#!/usr/bin/env bash
+# Usage: ./install_node.sh [node|--lts|<version>]   (default: node = latest release)
+set -o pipefail
 
-# in lieu of restarting the shell
-\. "$HOME/.nvm/nvm.sh"
+die() {
+	echo "ERROR: $*" >&2
+	exit 1
+}
 
-# Download and install Node.js:
-nvm install 24
+TARGET="${1:-node}"
 
-# Verify the Node.js version:
-node -v # Should print "v24.21.0".
+command -v curl >/dev/null || die "curl not found"
 
-# Verify npm version:
-npm -v # Should print "11.19.0".
+URL=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/nvm-sh/nvm/releases/latest) \
+	|| die "cannot resolve latest nvm release"
+TAG="${URL##*/}"
+[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "unexpected nvm tag: $TAG"
+
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+mkdir -p "$NVM_DIR" || die "cannot create $NVM_DIR"
+
+echo "Installing nvm $TAG"
+curl -fsSL "https://raw.githubusercontent.com/nvm-sh/nvm/$TAG/install.sh" | bash \
+	|| die "nvm install failed"
+
+. "$NVM_DIR/nvm.sh" --no-use || die "cannot load nvm"
+
+nvm install "$TARGET" --latest-npm || die "node/npm install failed"
+
+if [[ "$TARGET" == "--lts" ]]; then
+	nvm alias default 'lts/*' || die "cannot set default"
+else
+	nvm alias default "$TARGET" || die "cannot set default"
+fi
+
+echo "nvm  $(nvm --version)"
+echo "node $(node --version)"
+echo "npm  $(npm --version)"

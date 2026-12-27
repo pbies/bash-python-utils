@@ -1,0 +1,2 @@
+sudo echo "auth	sufficient	pam_tid.so" >> /etc/pam.d/sudo_local
+sudo chmod 444 /etc/pam.d/sudo_local

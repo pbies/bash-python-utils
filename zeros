@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+f="./zeros.tmp"
+sync
+df -HB MiB .
+cat /dev/zero | pv -B 100M >> "$f"
+sync
+cat /dev/zero | pv -B 512 >> "$f"
+sync
+df -HB 1 .
+echo File has:
+l=$(wc -c < "$f")
+echo $l B
+echo $(( l / 1024 )) kiB
+echo $(( l / 1024 / 1024 )) MiB
+echo $(( l / 1024 / 1024 / 1024 )) GiB

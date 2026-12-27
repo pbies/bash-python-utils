@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+pv -B 200M *.txt > 0
+sync
+>&2 printf '\a'

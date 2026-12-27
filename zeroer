@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 f="./zeros.tmp"
-w=$(cygpath -wa .)
-d=${w:0:1}
-d="${d^^}:"
-dev=$(awk -v d="$d" '{for (i = 5; i <= NF; i++) if (toupper(substr($i, 1, 2)) == d && length($i) <= 3) {print "/dev/" $4; exit}}' /proc/partitions)
+cyg=0
+[[ "$(uname -s)" == CYGWIN* ]] && cyg=1
 show() {
-	echo "/cygdrive/$(echo "${d:0:1}" | tr 'A-Z' 'a-z') ($d) -> ${dev:-not found in /proc/partitions}"
+	(( cyg )) || return 0
+	local w d dev
+	w=$(cygpath -wa .)
+	d=${w:0:1}
+	dev=$(awk -v d="${d^^}:" '{for (i = 5; i <= NF; i++) if (toupper(substr($i, 1, 2)) == d && length($i) <= 3) {print "/dev/" $4; exit}}' /proc/partitions)
+	echo "/cygdrive/${d,,} (${d^^}:) -> ${dev:-not found in /proc/partitions}"
 }
 show
 sync

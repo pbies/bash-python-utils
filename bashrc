@@ -12,6 +12,7 @@ uptime
 alias ls='ls --color=auto'
 alias ll='ls -alF'
 bell() { printf '\a' >&2; }
+perm() { chmod -R +x *; }
 
 __ps1_exit() { echo $?; }
 PROMPT_COMMAND='__exit_code=$?'

@@ -1,0 +1,16 @@
+# 2026-12-15
+
+# macos, linux, wsl
+curl -fsSL https://claude.ai/install.sh | bash
+
+# homebrew
+brew install --cask claude-code
+
+# winget
+winget install Anthropic.ClaudeCode
+
+# pwsh
+irm https://claude.ai/install.ps1 | iex
+
+# cmd
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd

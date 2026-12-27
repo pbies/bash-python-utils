@@ -9,7 +9,7 @@ sudo apt-get -y dist-upgrade
 # --- utilities ---
 sudo apt-get -y install \
 	bash-completion bc curl dos2unix htop links man mc \
-	p7zip-full pigz pv rar unrar unzip vim wget zip zstd
+	p7zip-full pigz pv rar unrar unzip vim wget zip zstd speedtest-cli pbzip2
 
 # --- build toolchain ---
 sudo apt-get -y install \

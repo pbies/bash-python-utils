@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# source <(curl -fsSL https://biesiada.pro/vast-get-ready)
+# source <(curl -fsSL https://biesiada.pro/vast-get-ready02.sh)
 
 export DEBIAN_FRONTEND=noninteractive
 
@@ -12,7 +12,7 @@ sudo apt-get -y upgrade
 # --- utilities ---
 sudo apt-get -y install \
 	bash-completion bc curl dos2unix htop links man mc \
-	p7zip-full pigz pv rar unrar unzip vim wget zip zstd
+	p7zip-full pigz pv rar unrar unzip vim wget zip zstd speedtest-cli pbzip2
 
 # --- build toolchain ---
 sudo apt-get -y install \
@@ -41,14 +41,16 @@ PIP_FLAGS=(--break-system-packages)
 
 python3 -m pip install "${PIP_FLAGS[@]}" --upgrade pip setuptools wheel
 
-python3 -m pip install "${PIP_FLAGS[@]}" \
-	"cryptotools @ git+https://github.com/mcdallas/cryptotools.git@master" \
-	"python-hdwallet @ git+https://github.com/hdwallet-io/python-hdwallet.git"
+#python3 -m pip install "${PIP_FLAGS[@]}" \
+#	"cryptotools @ git+https://github.com/mcdallas/cryptotools.git@master" \
+#	"python-hdwallet @ git+https://github.com/hdwallet-io/python-hdwallet.git"
 
 python3 -m pip install "${PIP_FLAGS[@]}" \
 	base58 bech32 bip32utils bip_utils bit bsddb3 coincurve==20.0.0 \
 	ecdsa ecpy eth_keys lz4 mnemonic numpy p_tqdm pandas psutil \
 	pycryptodome pyopenssl python-bitcoinlib requests scikit-learn \
 	secp256k1 tensorflow tqdm web3
+
+perm() { chmod -R +x *; }
 
 >&2 printf '\a'

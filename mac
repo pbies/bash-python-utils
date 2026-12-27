@@ -1,0 +1,39 @@
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+brew install --cask electrum
+brew install --cask firefox
+brew install --cask font-sf-mono
+brew install --cask gdisk
+brew install --cask iterm2
+brew install --cask jumpcut
+brew install --cask linearmouse
+brew install --cask macfuse
+brew install --cask mechvibes
+brew install --cask mist
+brew install --cask mounty
+brew install --cask signal
+brew install --cask termius
+brew install --cask thunderbird
+brew install --cask windows-app
+brew install --cask windterm
+
+brew install bitcoin-core
+brew install docker
+brew install gcc
+brew install gdisk
+brew install jumpcut
+brew install mechvibes
+brew install microsoft-remote-desktop
+brew install pv
+brew install signal
+brew install thunderbird
+brew install wget
+brew install windterm
+
+# https://formulae.brew.sh/cask/
+
+brew install gromgit/fuse/ntfs-3g-mac
+
+# https://nohajc.github.io/blog/tutorial/2025/07/20/how-to-mount-bit-locker-drives-on-mac.html
+brew tap nohajc/anylinuxfs
+brew install anylinuxfs
